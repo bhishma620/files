@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinCore — Microfinance Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" fill="currentColor"/>
+          <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">FinCore</span>
+        <span class="brand-sub">Admin Portal</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">MAIN MENU</div>
+
+      <a href="#" class="nav-item" data-section="dashboard">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+        </span>
+        <span class="nav-label">Dashboard</span>
+        <span class="nav-badge coming">Soon</span>
+      </a>
+
+      <a href="#" class="nav-item active" data-section="customers">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </span>
+        <span class="nav-label">Customers</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="loans">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </span>
+        <span class="nav-label">Loans</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="groups">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M20 8v6"/>
+            <path d="M23 11h-6"/>
+          </svg>
+        </span>
+        <span class="nav-label">Groups</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="collections">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </span>
+        <span class="nav-label">Collections</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-pill">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Super Admin</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-wrapper">
+
+    <header class="top-header">
+      <div class="header-left">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="breadcrumb">
+          <span class="breadcrumb-parent" id="breadcrumbParent">Customers</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-time" id="headerTime"></div>
+        <button class="header-btn" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="header-avatar">A</div>
+      </div>
+    </header>
+
+    <main class="page-content" id="pageContent">
+
+      <section class="section active" id="section-customers">
+
+        <div class="section-header">
+          <div class="section-title-block">
+            <h1 class="section-title">Customer Management</h1>
+            <p class="section-subtitle">Search by group, search by ID, register new customers, and manage profiles.</p>
+          </div>
+          <div class="view-toggle-group" id="customerViewToggleGroup" role="group" aria-label="View mode">
+            <button class="view-chip active" data-view="group">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Search by Group
+            </button>
+            <button class="view-chip" data-view="search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Search by ID
+            </button>
+            <button class="view-chip" data-view="register">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Register
+            </button>
+          </div>
+        </div>
+
+        <div class="customer-body" id="customerBody">
+
+          <div class="panel group-search-panel" id="groupSearchPanel">
+            <div class="panel-card search-panel-card">
+              <div class="search-box-section">
+                <h2 class="panel-card-title">Search Customers by Group</h2>
+                <p class="section-note">Select a group and click any customer row below to view full profile, loan history, and EMI details.</p>
+                <div class="form-group" style="margin-top: 14px;">
+                  <select class="form-input form-select" id="groupSelect">
+                    <option value="">— Loading Groups... —</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="search-result-area" id="groupCustomersArea">
+                <div class="empty-state" id="groupEmptyState">
+                  <div class="empty-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                  </div>
+                  <p class="empty-title">Select a Group</p>
+                  <p class="empty-sub">Choose a group from the dropdown to view its associated customers.</p>
+                </div>
+                
+                <div class="groups-table-wrap hidden" id="customerTableWrap" style="margin-top: 0; border: none; border-radius: 0;">
+                  <table class="groups-table customer-list-table">
+                    <thead>
+                      <tr>
+                        <th class="sortable" data-sort="customerId">Customer ID <span class="sort-indicator"></span></th>
+                        <th class="sortable" data-sort="name">Name <span class="sort-indicator"></span></th>
+                        <th class="sortable" data-sort="gurdianName">Guardian <span class="sort-indicator"></span></th>
+                        <th class="sortable" data-sort="mobileNo">Mobile No <span class="sort-indicator"></span></th>
+                        <th class="sortable" data-sort="address">Address <span class="sort-indicator"></span></th>
+                      </tr>
+                    </thead>
+                    <tbody id="customerListBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel search-panel" id="searchPanel">
+            <div class="panel-card search-panel-card">
+              <div class="search-box-section">
+                <h2 class="panel-card-title">Find by Customer ID</h2>
+                <div class="search-input-row">
+                  <div class="search-field-wrap">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input class="search-input uppercase" type="text" id="searchInput" placeholder="Enter Customer ID e.g. CUS-1001" autocomplete="off" />
+                  </div>
+                  <button class="btn btn-primary btn-search" id="searchBtn">
+                    <span id="searchBtnText">Search</span>
+                    <span id="searchSpinner" class="btn-spinner hidden"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="search-result-area" id="searchResultArea">
+                <div class="empty-state" id="searchEmptyState">
+                  <div class="empty-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  </div>
+                  <p class="empty-title">Search for a customer</p>
+                  <p class="empty-sub">Enter a Customer ID above to load their profile, loan history, and EMI records.</p>
+                </div>
+
+                <div class="loading-state hidden" id="searchLoading">
+                  <div class="spinner-large"></div>
+                  <p>Searching customer...</p>
+                </div>
+
+                <div class="error-state hidden" id="searchError">
+                  <div class="error-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  </div>
+                  <p class="error-msg" id="searchErrorMsg">Unable to reach customer API.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel reg-panel" id="regPanel">
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">New Customer Registration</h2>
+                <span class="panel-card-sub" id="stepLabel">Step 1 of 3</span>
+              </div>
+
+              <div class="stepper" id="stepper">
+                <div class="step active" data-step="1">
+                  <div class="step-circle"><span class="step-num">1</span><svg class="step-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <span class="step-label">Personal</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                  <div class="step-circle"><span class="step-num">2</span><svg class="step-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <span class="step-label">Identity</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                  <div class="step-circle"><span class="step-num">3</span><svg class="step-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <span class="step-label">Account</span>
+                </div>
+              </div>
+
+              <div class="form-toast hidden" id="formToast"></div>
+
+              <div class="form-step active" id="formStep1">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="f_name">Full Name <span class="req">*</span></label>
+                    <input class="form-input uppercase" type="text" id="f_name" name="name" placeholder="e.g. RINA DAS" maxlength="80" autocomplete="off" />
+                    <span class="field-error" id="err_name"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="f_guardian">Guardian Name <span class="req">*</span></label>
+                    <input class="form-input uppercase" type="text" id="f_guardian" name="guardianName" placeholder="e.g. PRADIP DAS" maxlength="80" autocomplete="off" />
+                    <span class="field-error" id="err_guardian"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="f_mobile">Mobile No <span class="req">*</span></label>
+                    <div class="input-prefix-wrap">
+                      <span class="input-prefix">+91</span>
+                      <input class="form-input has-prefix" type="tel" id="f_mobile" name="mobileNo" placeholder="9830021101" maxlength="10" autocomplete="off" inputmode="numeric" />
+                    </div>
+                    <span class="field-error" id="err_mobile"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="f_gender">Gender <span class="req">*</span></label>
+                    <select class="form-input form-select" id="f_gender" name="gender">
+                      <option value="">— Select Gender —</option>
+                      <option value="MALE">MALE</option>
+                      <option value="FEMALE">FEMALE</option>
+                      <option value="OTHER">OTHER</option>
+                    </select>
+                    <span class="field-error" id="err_gender"></span>
+                  </div>
+                  <div class="form-group form-group-half">
+                    <label class="form-label" for="f_age">Age <span class="req">*</span></label>
+                    <input class="form-input" type="number" id="f_age" name="age" placeholder="18–100" min="18" max="100" autocomplete="off" />
+                    <span class="field-error" id="err_age"></span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <span></span>
+                  <button class="btn btn-primary" id="step1Next">Next Step <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+                </div>
+              </div>
+
+              <!-- <div class="form-step" id="formStep2">
+                <div class="form-grid">
+                  <div class="form-group form-group-full">
+                    <label class="form-label" for="f_address">Address <span class="req">*</span></label>
+                    <textarea class="form-input form-textarea uppercase" id="f_address" name="address" placeholder="DUM DUM, KOLKATA" rows="3" maxlength="200"></textarea>
+                    <span class="field-error" id="err_address"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="f_aadhar">Aadhar Number <span class="req">*</span></label>
+                    <input class="form-input" type="tel" id="f_aadhar" name="aadharNo" placeholder="12-digit Aadhar" maxlength="12" autocomplete="off" inputmode="numeric" />
+                    <span class="field-error" id="err_aadhar"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="f_pan">PAN Number <span class="req">*</span></label>
+                    <input class="form-input uppercase" type="text" id="f_pan" name="panNo" placeholder="ABCDE1234F" maxlength="10" autocomplete="off" />
+                    <span class="field-error" id="err_pan"></span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-ghost" id="step2Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+                  <button class="btn btn-primary" id="step2Next">Next Step <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+                </div>
+              </div> -->
+              <div class="form-step" id="formStep2">
+  <div class="form-grid">
+    <div class="form-group form-group-full">
+      <label class="form-label" for="f_address">Address <span class="req">*</span></label>
+      <textarea class="form-input form-textarea uppercase" id="f_address" name="address" placeholder="DUM DUM, KOLKATA" rows="3" maxlength="200"></textarea>
+      <span class="field-error" id="err_address"></span>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f_aadhar">Aadhar Number <span class="req">*</span></label>
+      <input class="form-input" type="tel" id="f_aadhar" name="aadharNo" placeholder="12-digit Aadhar" maxlength="12" autocomplete="off" inputmode="numeric" />
+      <span class="field-error" id="err_aadhar"></span>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f_pan">PAN Number</label>
+      <input class="form-input uppercase" type="text" id="f_pan" name="panNo" placeholder="ABCDE1234F" maxlength="10" autocomplete="off" />
+      <span class="field-error" id="err_pan"></span>
+    </div>
+    <div class="form-group form-group-full">
+      <label class="form-label" for="f_aadhar_doc">Aadhaar Card Document <span class="req">*</span></label>
+      <input class="form-input" type="file" id="f_aadhar_doc" name="aadharDoc" accept=".pdf,.jpg,.jpeg,.png" />
+      <span class="field-hint">Upload a scanned copy (PDF, JPG, JPEG, PNG).</span>
+      <span class="field-error" id="err_aadharDoc"></span>
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-ghost" id="step2Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+    <button class="btn btn-primary" id="step2Next">Next Step <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>
+</div>
+
+              <div class="form-step" id="formStep3">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="f_custId">Customer ID <span class="req">*</span></label>
+                    <input class="form-input uppercase" type="text" id="f_custId" name="customerId" placeholder="e.g. CUS-1001" maxlength="30" autocomplete="off" />
+                    <span class="field-hint">Unique identifier — e.g. CUS-1001</span>
+                    <span class="field-error" id="err_custId"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="f_group">Group <span class="req">*</span></label>
+                    <input class="form-input" list="groupList" type="text" id="f_group" name="group" placeholder="Search group name..." autocomplete="off" />
+                    <datalist id="groupList"></datalist>
+                    <span class="field-hint">Search and select a group from the dropdown.</span>
+                    <span class="field-error" id="err_group"></span>
+                  </div>
+                </div>
+                <div class="summary-card group-preview-box hidden" id="groupPreview">
+                  <div class="summary-title">Selected Group Details</div>
+                  <div class="summary-grid" id="groupPreviewGrid"></div>
+                </div>
+                <div class="summary-card" id="summaryCard">
+                  <div class="summary-title">Review Details</div>
+                  <div class="summary-grid" id="summaryGrid"></div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-ghost" id="step3Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+                  <button class="btn btn-success" id="submitBtn">
+                    <span id="submitBtnText">Register Customer</span>
+                    <span id="submitSpinner" class="btn-spinner hidden"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel detail-panel" id="detailPanel">
+            <div class="panel-card detail-panel-card">
+              <div class="panel-card-header" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+                <button class="btn btn-ghost" id="backToCustomersBtn" style="padding: 8px 16px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> 
+                  Back to List
+                </button>
+              </div>
+              <div class="customer-details-wrapper" style="padding: 20px; overflow-y: auto;">
+                <div class="customer-details hidden" id="customerDetails"></div>
+              </div>
+            </div>
+          </div>
+
+        </div></section>
+
+      <section class="section" id="section-dashboard">
+        <div class="coming-soon-screen">
+          <div class="coming-icon">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </div>
+          <h2>Dashboard</h2>
+          <p>Analytics, charts, and overview metrics coming soon.</p>
+        </div>
+      </section>
+      
+      <section class="section" id="section-loans">
+        <div class="section-header">
+          <div class="section-title-block">
+            <h1 class="section-title">Loan Management</h1>
+            <p class="section-subtitle">Search a customer, configure loan terms, review and generate a new loan.</p>
+          </div>
+        </div>
+
+        <div class="loan-body">
+
+          <div class="loan-form-panel">
+            <div class="panel-card loan-form-card">
+              <div class="panel-card-header" style="padding-bottom:14px;">
+                <h2 class="panel-card-title">New Loan Application</h2>
+                <span class="loan-form-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Live Calculation
+                </span>
+              </div>
+
+              <div class="form-toast hidden" id="loanFormToast"></div>
+
+              <div class="loan-form-body">
+
+                <div class="ln-section-label">Customer Lookup</div>
+                <div class="ln-cust-row">
+                  <div class="form-group" style="flex:1;margin-bottom:0;">
+                    <label class="form-label" for="ln_custId">Customer ID <span class="req">*</span></label>
+                    <div class="ln-search-wrap">
+                      <input class="form-input uppercase ln-cust-input" type="text" id="ln_custId"
+                             placeholder="e.g. 001 or CUS-1001" maxlength="30" autocomplete="off" />
+                      <button class="ln-search-btn" id="lnCustSearchBtn" title="Fetch customer details">
+                        <span id="lnSearchIcon">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </span>
+                        <span id="lnSearchSpinner" class="btn-spinner hidden" style="width:13px;height:13px;border-width:2px;"></span>
+                      </button>
+                    </div>
+                    <span class="field-error" id="ln_err_custId"></span>
+                  </div>
+                </div>
+
+                <div class="ln-cust-preview hidden" id="lnCustPreview">
+                  <div class="ln-cust-preview-inner">
+                    <div class="ln-cust-avatar" id="lnCustAvatar">?</div>
+                    <div class="ln-cust-info">
+                      <div class="ln-cust-name" id="lnCustName">—</div>
+                      <div class="ln-cust-meta" id="lnCustMeta">—</div>
+                    </div>
+                    <div class="ln-cust-verified">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                      Verified
+                    </div>
+                  </div>
+                  <div class="ln-cust-details-grid" id="lnCustDetailsGrid"></div>
+                </div>
+
+                <div class="ln-cust-notfound hidden" id="lnCustNotFound">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span id="lnCustNotFoundMsg">Customer not found.</span>
+                </div>
+
+                <div class="ln-divider"></div>
+
+                <div class="ln-section-label">Loan Details</div>
+                <div class="form-grid ln-form-grid">
+
+                  <div class="form-group">
+                    <label class="form-label" for="ln_amount">Loan Amount (₹) <span class="req">*</span></label>
+                    <div class="input-prefix-wrap" id="ln_amount_wrap">
+                      <span class="input-prefix">₹</span>
+                      <input class="form-input has-prefix" type="number" id="ln_amount"
+                             placeholder="e.g. 50000" min="1000" autocomplete="off" />
+                    </div>
+                    <div class="ln-amount-words hidden" id="lnAmountWords"></div>
+                    <span class="field-error" id="ln_err_amount"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="ln_installments">No. of Installments <span class="req">*</span></label>
+                    <input class="form-input" type="number" id="ln_installments"
+                           placeholder="e.g. 12" min="1" autocomplete="off" />
+                    <span class="field-error" id="ln_err_installments"></span>
+                  </div>
+
+                  <!-- <div class="form-group">
+                    <label class="form-label" for="ln_rate_input">Interest Rate (% p.a.) <span class="req">*</span></label>
+                    <div class="ln-rate-wrap" id="ln_rate_wrap">
+                      <input class="ln-rate-input" type="number" id="ln_rate_input"
+                             placeholder="e.g. 10" min="0" step="0.1" autocomplete="off" />
+                      <span class="ln-rate-suffix">%</span>
+                    </div>
+                    <span class="field-error" id="ln_err_rate"></span>
+                  </div> -->
+
+                  <!-- <div class="form-group">
+                    <label class="form-label" for="ln_dayOfCollect">Day of Collection <span class="req">*</span></label>
+                    <select class="form-input form-select" id="ln_dayOfCollect">
+                      <option value="">— Select Day —</option>
+                      <option value="SUNDAY">SUNDAY</option>
+                      <option value="MONDAY">MONDAY</option>
+                      <option value="TUESDAY">TUESDAY</option>
+                      <option value="WEDNESDAY">WEDNESDAY</option>
+                      <option value="THURSDAY">THURSDAY</option>
+                      <option value="FRIDAY">FRIDAY</option>
+                      <option value="SATURDAY">SATURDAY</option>
+                    </select>
+                    <span class="field-error" id="ln_err_dayOfCollect"></span>
+                  </div> -->
+
+                  <div class="form-group">
+                    <label class="form-label" for="ln_totalPayable">Total Payable</label>
+                    <input class="form-input ln-calc-field" type="text" id="ln_totalPayable"
+                           placeholder="Auto-calculated" readonly tabindex="-1" />
+                    <!-- <span class="field-hint">Principal + Interest</span> -->
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="ln_emi">Installment Amount</label>
+                    <input class="form-input ln-calc-field" type="text" id="ln_emi"
+                           placeholder="Auto-calculated" readonly tabindex="-1" />
+                    </div>
+
+                </div></div><div class="loan-form-footer">
+                <button class="btn btn-ghost" id="lnResetBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
+                  Reset
+                </button>
+                <button class="btn btn-primary btn-generate-loan" id="lnGenerateBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  Generate Loan
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="loan-info-panel" id="loanInfoPanel">
+            <div class="loan-calc-guide panel-card">
+              <div class="lcg-header">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Calculation Reference
+              </div>
+              
+              <div class="lcg-live" id="lcgLive">
+                <div class="lcg-live-title">Live Preview</div>
+                <div class="lcg-live-empty" id="lcgEmpty">Fill in the loan fields to see a live calculation breakdown.</div>
+                <div class="lcg-breakdown hidden" id="lcgBreakdown">
+                  <div class="lcg-bd-row principal">
+                    <span>Principal</span>
+                    <span id="lcg_principal">—</span>
+                  </div>
+                  <!-- <div class="lcg-bd-row interest">
+                    <span>Interest</span>
+                    <span id="lcg_interest">—</span>
+                  </div> -->
+                  <div class="lcg-bd-row total">
+                    <span>Total Payable</span>
+                    <span id="lcg_total">—</span>
+                  </div>
+                  <div class="lcg-bd-divider"></div>
+                  <div class="lcg-bd-row emi">
+                    <span>Installment Amount</span>
+                    <span id="lcg_emi">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div></section>
+
+      <section class="section" id="section-groups">
+        <div class="section-header">
+          <div class="section-title-block">
+            <h1 class="section-title">Group Management</h1>
+            <p class="section-subtitle">Create groups, browse existing groups, and update installment settings.</p>
+          </div>
+        </div>
+
+        <div class="groups-body">
+          <div class="group-tabs" role="tablist" aria-label="Group views">
+            <button class="group-tab active" data-group-tab="create" role="tab" aria-selected="true">Create Group</button>
+            <button class="group-tab" data-group-tab="list" role="tab" aria-selected="false">Groups List</button>
+          </div>
+
+          <div class="group-view active" id="groupCreateView">
+            <div class="panel-card group-create-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Create Group</h2>
+                <span class="panel-card-sub">New Entry</span>
+              </div>
+
+              <div class="form-step active">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="grp_name">Name <span class="req">*</span></label>
+                    <input class="form-input" type="text" id="grp_name" placeholder="e.g. Sunrise Women's Self Help Group2" maxlength="120" autocomplete="off" />
+                    <span class="field-error" id="grp_err_name"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="grp_location">Location <span class="req">*</span></label>
+                    <input class="form-input" type="text" id="grp_location" placeholder="e.g. Salt Lake Sector V, Kolkata" maxlength="160" autocomplete="off" />
+                    <span class="field-error" id="grp_err_location"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="grp_installmentDay">Installment Day <span class="req">*</span></label>
+                    <select class="form-input form-select" id="grp_installmentDay">
+                      <option value="">— Select Day —</option>
+                      <option value="Sunday">Sunday</option>
+                      <option value="Monday">Monday</option>
+                      <option value="Tuesday">Tuesday</option>
+                      <option value="Wednesday">Wednesday</option>
+                      <option value="Thursday">Thursday</option>
+                      <option value="Friday">Friday</option>
+                      <option value="Saturday">Saturday</option>
+                    </select>
+                    <span class="field-error" id="grp_err_installmentDay"></span>
+                  </div>
+                </div>
+
+                <div class="form-actions group-form-actions">
+                  <button class="btn btn-ghost" id="grpVerifyBtn">Verify</button>
+                  <button class="btn btn-primary" id="grpCreateBtn">
+                    <span id="grpCreateBtnText">Create Group</span>
+                    <span id="grpCreateSpinner" class="btn-spinner hidden"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-view" id="groupListView">
+            <div class="groups-layout">
+              <div class="panel-card groups-list-card">
+                <div class="panel-card-header groups-list-header">
+                  <h2 class="panel-card-title">Groups List</h2>
+                  <button class="btn btn-ghost" id="grpRefreshBtn">Refresh</button>
+                </div>
+
+                <div class="groups-list-content">
+                  <div class="loading-state hidden" id="grpListLoading">
+                    <div class="spinner-large"></div>
+                    <p>Loading groups...</p>
+                  </div>
+
+                  <div class="error-state hidden" id="grpListError">
+                    <div class="error-icon">
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <p class="error-msg" id="grpListErrorMsg">Unable to load groups.</p>
+                  </div>
+
+                  <div class="empty-state hidden" id="grpListEmpty">
+                    <div class="empty-icon">
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <line x1="8" y1="9" x2="16" y2="9"/>
+                        <line x1="8" y1="13" x2="16" y2="13"/>
+                      </svg>
+                    </div>
+                    <p class="empty-title">No groups available</p>
+                    <p class="empty-sub">Create a group from the Create Group tab to see it here.</p>
+                  </div>
+
+                  <div class="groups-table-wrap hidden" id="grpTableWrap">
+                    <table class="groups-table">
+                      <thead>
+                        <tr>
+                          <th>Group ID</th>
+                          <th>Name</th>
+                          <th>Location</th>
+                          <th>Installment Day</th>
+                        </tr>
+                      </thead>
+                      <tbody id="grpTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-card group-detail-card" id="grpDetailCard">
+                <div class="panel-card-header">
+                  <h2 class="panel-card-title">Group Details</h2>
+                  <span class="panel-card-sub">View / Edit</span>
+                </div>
+
+                <div class="group-detail-empty" id="grpDetailEmpty">
+                  <div class="empty-state">
+                    <div class="empty-icon">
+                      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                    </div>
+                    <p class="empty-title">Select a group</p>
+                    <p class="empty-sub">Choose a group from the list to view and update details.</p>
+                  </div>
+                </div>
+
+                <div class="group-detail-form-wrap hidden" id="grpDetailFormWrap">
+                  <div class="form-step active">
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label class="form-label" for="grp_edit_id">Group ID</label>
+                        <input class="form-input" type="text" id="grp_edit_id" readonly />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="grp_edit_name">Name <span class="req">*</span></label>
+                        <input class="form-input" type="text" id="grp_edit_name" maxlength="120" autocomplete="off" />
+                        <span class="field-error" id="grp_edit_err_name"></span>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="grp_edit_location">Location <span class="req">*</span></label>
+                        <input class="form-input" type="text" id="grp_edit_location" maxlength="160" autocomplete="off" />
+                        <span class="field-error" id="grp_edit_err_location"></span>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="grp_edit_installmentDay">Installment Day <span class="req">*</span></label>
+                        <select class="form-input form-select" id="grp_edit_installmentDay">
+                          <option value="">— Select Day —</option>
+                          <option value="Sunday">Sunday</option>
+                          <option value="Monday">Monday</option>
+                          <option value="Tuesday">Tuesday</option>
+                          <option value="Wednesday">Wednesday</option>
+                          <option value="Thursday">Thursday</option>
+                          <option value="Friday">Friday</option>
+                          <option value="Saturday">Saturday</option>
+                        </select>
+                        <span class="field-error" id="grp_edit_err_installmentDay"></span>
+                      </div>
+                    </div>
+
+                    <div class="form-actions group-form-actions">
+                      <span></span>
+                      <button class="btn btn-primary" id="grpUpdateBtn">
+                        <span id="grpUpdateBtnText">Update</span>
+                        <span id="grpUpdateSpinner" class="btn-spinner hidden"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-collections">
+        <div class="section-header">
+          <div class="section-title-block">
+            <h1 class="section-title">Collections</h1>
+            <p class="section-subtitle">Track EMI collections by group or by day.</p>
+          </div>
+        </div>
+
+        <div class="collections-body">
+          <div class="collections-tabs" role="tablist" aria-label="Collections views">
+            <button class="coll-tab active" data-coll-tab="byGroup">By Group Name</button>
+            <button class="coll-tab" data-coll-tab="byDay">By Day</button>
+          </div>
+
+        <div class="coll-view coll-by-group active" id="collByGroup">
+            <div style="display: flex; align-items: flex-end; gap: 16px; margin-bottom: 14px; flex-wrap: wrap;">
+              <div class="form-group coll-form-group" style="flex: 1; max-width: 320px; margin-bottom: 0;">
+                <label class="form-label">Select Group</label>
+                <select class="form-input form-select" id="collectionsGroupSelect">
+                  <option value="">— Loading Groups... —</option>
+                </select>
+              </div>
+              
+              <button class="btn btn-primary hidden" id="printGroupReportBtn" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span id="printGroupReportText">Export to PDF</span>
+                <span id="printGroupReportSpinner" class="btn-spinner hidden"></span>
+              </button>
+            </div>
+
+            <div id="collectionsLoading" class="loading-state hidden">
+              <div class="spinner-large"></div>
+              <p>Loading customers for group...</p>
+            </div>
+
+            <div id="collectionsEmpty" class="empty-state">
+              <div class="empty-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <p class="empty-title">No group selected</p>
+              <p class="empty-sub">Choose a group to view its customers and collections.</p>
+            </div>
+
+            <div id="collectionsList" class="collections-list"></div>
+          </div>
+
+<div class="coll-view coll-by-day" id="collByDay">
+  
+  <div style="display: flex; align-items: flex-end; gap: 16px; margin-bottom: 14px; flex-wrap: wrap;">
+    
+    <div class="form-group coll-form-group" style="flex: 1; max-width: 320px; margin-bottom: 0;">
+      <label class="form-label">Select Day</label>
+      <select class="form-input form-select" id="collectionsDaySelect">
+        <option value="">— Select a Day —</option>
+        <option value="MONDAY">Monday</option>
+        <option value="TUESDAY">Tuesday</option>
+        <option value="WEDNESDAY">Wednesday</option>
+        <option value="THURSDAY">Thursday</option>
+        <option value="FRIDAY">Friday</option>
+        <option value="SATURDAY">Saturday</option>
+        <option value="SUNDAY">Sunday</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary hidden" id="printDayReportBtn" disabled>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      <span id="printDayReportText">Export to PDF</span>
+      <span id="printDayReportSpinner" class="btn-spinner hidden"></span>
+    </button>
+  </div>
+
+  <div id="collectionsDayLoading" class="loading-state hidden">
+    <div class="spinner-large"></div>
+    <p>Loading groups for day...</p>
+  </div>
+
+  <div id="collectionsDayEmpty" class="empty-state">
+    <div class="empty-icon">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+      </svg>
+    </div>
+    <p class="empty-title">No day selected</p>
+    <p class="empty-sub">Choose a day to view its groups and customer collections.</p>
+  </div>
+
+  <div id="collectionsDayList" class="collections-list"></div>
+</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="loanReviewModal" role="dialog" aria-modal="true">
+    <div class="modal-box loan-review-box">
+
+      <div class="lrm-header">
+        <div class="lrm-header-left">
+          <div class="lrm-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <h3 class="lrm-title">Loan Review</h3>
+            <p class="lrm-sub">Review all details before confirming</p>
+          </div>
+        </div>
+        <button class="lrm-close-x" id="lrmCloseX" title="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="lrm-customer-strip" id="lrmCustomerStrip"></div>
+
+      <div class="lrm-key-figures" id="lrmKeyFigures"></div>
+
+      <div class="lrm-details-grid" id="lrmDetailsGrid"></div>
+
+      <div class="lrm-toast hidden" id="lrmToast"></div>
+
+      <div class="lrm-actions">
+        <button class="btn btn-ghost" id="lrmBackBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          Back &amp; Edit
+        </button>
+        <button class="btn btn-success lrm-confirm-btn" id="lrmConfirmBtn">
+          <span id="lrmConfirmText">Confirm &amp; Create Loan</span>
+          <span id="lrmConfirmSpinner" class="btn-spinner hidden"></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="successModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-icon success-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 class="modal-title">Customer Registered!</h3>
+      <p class="modal-sub" id="modalSub"></p>
+      <div class="modal-detail-row">
+        <div class="modal-chip" id="modalCustId"></div>
+        <div class="modal-chip" id="modalCustName"></div>
+      </div>
+      <button class="btn btn-primary modal-close-btn" id="modalCloseBtn">Done</button>
+    </div>
+  </div>
+
+  <div class="global-toast hidden" id="globalToast"></div>
+
+  <div class="modal-overlay hidden" id="addInstallmentModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title">Add Installment</h3>
+      <p class="modal-sub">Enter installment amount to add for this loan.</p>
+      <div class="form-group">
+        <label class="form-label">Amount (INR)</label>
+        <div class="input-prefix-wrap">
+          <span class="input-prefix">₹</span>
+          <input class="form-input has-prefix" type="number" id="addInstallmentAmount" min="0" />
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button class="btn btn-ghost" id="addInstallmentCancel">Cancel</button>
+        <button class="btn btn-primary" id="addInstallmentSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div class="drawer-overlay hidden" id="docDrawerOverlay"></div>
+
+<div class="doc-drawer hidden" id="docDrawer">
+  <div class="drawer-header">
+    <h3 class="drawer-title">Document Preview</h3>
+    <button class="btn btn-ghost drawer-close-btn" id="docDrawerCloseBtn" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  
+  <div class="drawer-body">
+    <iframe id="docPreviewFrame" class="doc-preview-iframe" src="" title="Customer Document"></iframe>
+  </div>
+</div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
