@@ -430,7 +430,7 @@ const validators = {
     if (!v || v.trim() === '') return null;
     return /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(v.trim().toUpperCase()) ? null : 'Invalid PAN format (e.g. ABCDE1234F).';
   },
-  aadharDoc: v => v ? null : 'Aadhaar document is required.', 
+  // aadharDoc: v => v ? null : 'Aadhaar document is required.', 
    customerId: v => v.trim().length >= 2 ? null : 'Customer ID is required.',
   group: v => {
     const cleaned = v.trim();
